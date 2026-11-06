@@ -1,0 +1,670 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%2345678901234567890123456789012345678901234567890123456789012345678901234567890
+%        1         2         3         4         5         6         7         8
+
+
+
+\documentclass[letterpaper,preprint,paper,11pt]{AAS}
+
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{bm}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{overcite}
+\usepackage{footnpag}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\PaperNumber{XX-XXX}
+
+\title{MULTI-IMPULSE REACHABILITY VIA PONTRYAGIN'S MINIMUM PRINCIPLE}
+
+\author{Maxwell Zweig\thanks{Graduate Research Assistant, Department of Aerospace Engineering and Mechanics, University of Minnesota, Minneapolis, Minnesota 55455.},
+Damennick Henry\thanks{Assistant Professor, Department of Aerospace Engineering and Mechanics, University of Minnesota, Minneapolis, Minnesota 55455.}}
+
+
+\begin{document}
+
+
+\maketitle{}
+\raggedbottom
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{abstract}
+Satellite reachability has been well-studied under a variety of control authorities and assumptions within the astrodynamics community. 
+However, limited attention has been given to algorithms for computing multi-impulse reachable sets, which better capture satellite capabilities than single-impulse reachable sets. 
+To this end, we first provide a proof that Pontryagin's Minimum Principle (PMP) defines a sufficient condition for optimal control of general impulsive linear systems. Then we sample the necessary conditions (NC) resulting from the PMP to produce the multi-impulse reachable set, and present numerical examples of the algorithm using the linearized Hill--Clohessy--Wiltshire (HCW) and nonlinear two-body relative-motion equations.
+\end{abstract}
+
+\typeout{COLUMN WIDTH: \the\columnwidth}
+\typeout{TEXT WIDTH: \the\textwidth}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{INTRODUCTION}
+The reachable set problem involves understanding the set of all system states that can be reached over an interval of time, under a set of assumptions on the allowable control authority. Reachability has been well-studied both within the aerospace community and outside of it, due to its applications to problems such as formal verification, robust control, and controller synthesis for dynamic systems \cite{althoff2021}.
+
+
+Modern approaches to reachability often involve tools such as set-propagation or Taylor polynomial methods, and many have been developed with high-dimensional systems in mind for which the curse-of-dimensionality presents difficulties \cite{althoff2021, leguernic2010}. 
+Recent applications of these techniques within the astrodynamics community include works by Foss et al. \cite{foss2026reachability} and Zhou et al. \cite{zhou2025single}. In addition to these methods, a variety of methods that make use of Pontryagin's Minimum Principle (the PMP) for computing reachable sets have recently been studied within the astrodynamics community, often being tested on linearized or nonlinear two-body relative motion dynamics \cite{lee2018reachable, gong2020pursuit, natherson-2-2024}. 
+So far these methods have focused on cases such as the single-impulse \cite{zhou2025single}, thrust-limited \cite{gong2020pursuit}, and energy-limited/low-thrust sets \cite{lee2018reachable, natherson-2-2024, natherson2024}. The problem of multi-impulse reachability has received comparatively less attention within the aerospace community, as documented by Zhang et al. \cite{Zhang2025} who propose a nonlinear programming approach to the problem. Outside of the aerospace community, the linear case has been addressed in \cite{Medina2007}.
+The development of multi-impulse reachability algorithms remains an important objective to the astrodynamic community because the single-impulse assumption is not characteristic of true spacecraft mission constraints and understates the capabilities of a spacecraft that may maneuver by executing several rapid burns. 
+
+The contribution of this work consists of two main thrusts: first, we give PMP-sufficiency results for a linear-impulsive system with three position and three velocity variables that explicitly generalize the well-known sufficiency proof of \cite{Prussing1995} to more cases. The proof in \cite{Prussing1995} focused explicitly on the case of linear minimum fuel fixed-time rendezvous, while the result we show is broader. Then, we apply our sufficiency result and give a PMP-based approach to computing multi-impulse reachable sets for linear or nonlinear systems. 
+Our sufficiency results justify that the boundary produced by the PMP-based reachability algorithm corresponds to the true maximal extent of the set, and not a family of local minima in the linear case. 
+Finally, we present numerical tests of our approach on linearized and nonlinear two-body relative-motion equations.
+
+\section{BACKGROUND}
+To aid in presentation of the reachability algorithm, a brief overview of the PMP and primer vector theory is given.
+The PMP is well-known within the optimal control community to provide a set of necessary conditions (NC) for an optimal trajectory of a set of controlled differential equations. Variations of the PMP have been proven under different smoothness, control authority, and constraint assumptions \cite{BrysonHo69,Bonnans2008}. 
+We utilize a framework in which the transversality conditions are stated in terms of relations between the costate vector and constraint manifolds \cite{Bonnans2008}. 
+\newline
+\textbf{Theorem 1: Pontryagin's Minimum Principle} \newline
+{\itshape
+Define the state-space variable $\mathbf{x}(t) \in \mathbb{R}^n$, control input variable $\mathbf{u}(t)$, control set $\Omega$, initial constraint manifold $M_0$, and terminal constraint manifold $M_1$. Consider the control system
+\[
+    \dot{\mathbf{x}}(t)
+    = f\bigl(\mathbf{x}(t),\mathbf{u}(t)\bigr),
+    \qquad
+    \mathbf{u}(t)\in\Omega,
+\]
+and the problem of minimizing
+\begin{equation}
+\begin{aligned}
+    J(T,\mathbf{u})
+    &={}
+    \int_0^T
+    \mathcal{L}\bigl(\mathbf{x}(t),\mathbf{u}(t)\bigr)\,dt
+    +
+    L\bigl(\mathbf{x}(T)\bigr),\\
+    &\text{subject to}\quad
+    \mathbf{x}(0)\in M_0,
+    \qquad
+    \mathbf{x}(T)\in M_1.
+\end{aligned}
+\label{eq:bolza-problem}
+\end{equation}
+where $\mathcal{L}(\cdot, \cdot)$ and $L(\cdot)$ denote the running and terminal costs, respectively.
+
+If $(\mathbf{x},\mathbf{u})$ minimizes Eq.~\eqref{eq:bolza-problem}, then there exist a costate vector
+$\boldsymbol{\lambda}\colon[0,T]\to\mathbb{R}^n$ such that the Hamiltonian is defined and the state and costate evolve accordingly as
+\[
+    H(\mathbf{x},\boldsymbol{\lambda},\mathbf{u})
+    =
+    \boldsymbol{\lambda}^{\mathsf T}
+    f(\mathbf{x},\mathbf{u})
+    -
+     \mathcal{L}(\mathbf{x},\mathbf{u})
+\]
+\[
+    \dot{\mathbf{x}}(t)
+    =
+    \frac{\partial H}{\partial\boldsymbol{\lambda}}
+    \bigl(
+        \mathbf{x}(t),
+        \boldsymbol{\lambda}(t),
+        \mathbf{u}(t)
+    \bigr)
+\]
+\[
+    \dot{\boldsymbol{\lambda}}(t)
+    =
+    -\frac{\partial H}{\partial\mathbf{x}}
+    \bigl(
+        \mathbf{x}(t),
+        \boldsymbol{\lambda}(t),
+        \mathbf{u}(t)
+    \bigr)
+\]
+and
+\[
+    H\bigl(
+        \mathbf{x}(t),
+        \boldsymbol{\lambda}(t),
+        \mathbf{u}(t)
+    \bigr)
+    =
+    \max_{\mathbf{v}\in\Omega}
+    H\bigl(
+        \mathbf{x}(t),
+        \boldsymbol{\lambda}(t),
+        \mathbf{v}
+    \bigr)
+\]
+
+and the terminal conditions on the costate necessary for optimality are
+\begin{equation}
+\begin{aligned}
+    \boldsymbol{\lambda}(0)
+    &\perp T_{\mathbf{x}(0)}M_0\\
+    \boldsymbol{\lambda}(T)
+    +
+    \nabla_{\mathbf{x}}L
+    \bigl(\mathbf{x}(T)\bigr)
+    &\perp T_{\mathbf{x}(T)}M_1
+\end{aligned}
+\label{eq:pmp-transversality}
+\end{equation}
+where $T_{\mathbf{x}}M$ refers to the tangent space of $M$ at $\mathbf{x}$ and $\perp$ denotes orthogonality.
+}
+\begin{proof}
+The result is summarized from \cite{Bonnans2008}.
+\end{proof}
+Several technical assumptions in the statement of this PMP are omitted that are addressed fully in \cite{Bonnans2008}. 
+While the geometric PMP stated in \cite{Bonnans2008} assumes bounded continuous controls $\mathbf{u} \in \Omega$, the Primer Vector Theory develops necessary conditions for an optimal impulsive trajectory of a system with three position and three velocity variables with unbounded control inputs \cite{Prussing2010}.
+The following necessary conditions are summarized from \cite{Prussing2010}. Let $\boldsymbol{\lambda}_v(t)$ denote the primer vector, which is the velocity component of the costates and $\boldsymbol{\lambda}_r(t)$ denote the position costates. 
+In addition to boundary conditions dependent on the objective and constraints given by the PMP in Eq.~\eqref{eq:pmp-transversality}, an optimal impulse sequence must satisfy
+\begin{enumerate}
+    \item \label{cond:primer-continuity} $\boldsymbol{\lambda}_v(t)$ and $\dot{\boldsymbol{\lambda}}_v(t)$ are continuous. 
+    \item \label{cond:primer-norm} $\lVert\boldsymbol{\lambda}_v(t)\rVert\leq \lambda_J$, where $\lambda_J$ is a positive constant with equality at each impulse time.
+    \item \label{cond:primer-alignment} Each impulse is colinear with the primer vector:
+    \[
+    \Delta\mathbf{v}_i
+    || \boldsymbol{\lambda}_v(t_i).
+    \]
+    \item \label{cond:primer-stationarity} At each interior impulse time,
+    \[
+    \boldsymbol{\lambda}_v(t_i)^T\dot{\boldsymbol{\lambda}_v}(t_i)=0.
+    \]
+\end{enumerate}
+\section{PROBLEM FORMULATION}
+In this work, we consider the motion of a spacecraft outfitted with high-thrust propulsion capabilities in an autonomous system. The spacecraft may maneuver with an arbitrary number of impulses, with control sequences of the form $\mathbf{u}(t)=\sum_{i=1}^{N}\Delta\mathbf{v}_i\,\delta(t-t_i)$ and no restriction on the impulse times or directions throughout the trajectory. 
+The state of the spacecraft at time $t$ is denoted as $\mathbf{x}(t)^T = \begin{bmatrix} \mathbf{r}(t)^T & \mathbf{v}(t)^T\end{bmatrix}$, where $\mathbf{r}$ consists of three position variables and $\mathbf{v}$ consists of three velocity variables. $\mathbf{x}(t_i^-)$ denotes the state directly before the application of an impulse, and $\mathbf{x}(t_i^+)$ directly after.
+Additionally, the augmented state $\mathbf{z}(t)^T = \begin{bmatrix} \mathbf{r}(t)^T & \mathbf{v}(t)^T & J(t)\end{bmatrix}^T$ is defined, where $J(t)$ measures the accumulated delta-v usage.
+The augmented spacecraft state evolves according to the following dynamics:
+\begin{equation}
+\begin{aligned}
+   \dot{\mathbf{x}}(t)
+   &= f\bigl(\mathbf{x}(t),\mathbf{u}(t)\bigr)
+   = f\bigl(\mathbf{x}(t)\bigr)+\mathbf{B}\mathbf{u}(t),\\
+   \mathbf{x}(t_i^+)
+   &= \begin{bmatrix}
+      \mathbf{0}_3\\
+      \Delta\mathbf{v}_i
+   \end{bmatrix} + \mathbf{x}(t_i^-),\\
+   J(t) &= J_0 - \sum_{ \{t \leq t_i \} } \| \Delta \mathbf{v}_i \|.
+\end{aligned}
+\label{eq:multi-impulse-dyn}
+\end{equation} where $\mathbf{B}=\left[\begin{smallmatrix}\mathbf{0}_3\\\mathbf{I}_3\end{smallmatrix}\right]$.
+If the dynamics are linear, such that $\dot{\mathbf{x}}(t)=\mathbf{A}\mathbf{x}(t)+\mathbf{B}\mathbf{u}(t)$, then the terminal state is given by
+\begin{equation}
+\label{eq:linear-impulsive}
+\begin{aligned}
+\mathbf{x}(t_f)
+&=
+\mathbf{\Phi}(t_f,t_0)\mathbf{x}_0
++
+\sum_{i=1}^{N}
+\mathbf{\Phi}(t_f,t_i)
+\mathbf{B}\Delta\mathbf{v}_i.
+\end{aligned}
+\end{equation}
+where $\mathbf{\Phi}(t,s)$ is the state-transition matrix from time $s$ to time $t$.
+Throughout the rest of this work, the STM is partitioned according to its position and velocity components
+\[
+\mathbf{\Phi}(t,s)
+=
+\begin{bmatrix}
+\mathbf{\Phi}_{\mathbf{r}}^{\mathbf{r}}(t,s)
+&
+\mathbf{\Phi}_{\mathbf{v}}^{\mathbf{r}}(t,s)\\
+\mathbf{\Phi}_{\mathbf{r}}^{\mathbf{v}}(t,s)
+&
+\mathbf{\Phi}_{\mathbf{v}}^{\mathbf{v}}(t,s)
+\end{bmatrix}.
+\]
+
+Now, having defined the dynamics of the system, a definition of the multi-impulse reachable set is given: \newline
+\textbf{Definition 1: Multi-Impulse Reachable Set} \newline
+The multi-impulse reachable set $\operatorname{Reach}_{t}(\mathcal{X}_{0})$ is the set of terminal states $\mathbf{x}_f$ for which there exist an initial state $\mathbf{x}_0\in\mathcal{X}_0$ and an admissible impulsive control history $\mathbf{u}\in\Omega$ that steers $\mathbf{x}_0$ to $\mathbf{x}_f$ at time $t$:
+\begin{equation}
+\operatorname{Reach}_{t}(\mathcal{X}_{0})
+=
+\left\{
+\mathbf{x}_f\ \middle|\
+\begin{gathered}
+\mathbf{x}_0\in\mathcal{X}_0,\quad \mathbf{u}\in\Omega,\\
+\varphi(t;\mathbf{x}_0,\mathbf{u})=\mathbf{x}_f
+\end{gathered}
+\right\}
+\end{equation}
+where $\varphi(t;\mathbf{x}_0,\mathbf{u})$ maps an initial state and control history to a state at time $t$ according to the vector field $f(\mathbf{x}, \mathbf{u})$.
+
+Having formally defined the multi-impulse reachable set, we seek a procedure to determine $\operatorname{Reach}_{t}(\mathcal{X}_{0})$, where the set of admissible impulses is constrained such that the total delta-v cost of the trajectory is less than or equal to $\Delta v_{\text{max}}$. In the rest of this work, we take the initial-state set to be a single point.
+To compute the boundary of the multi-impulse reachable set, a sampling-based variant of the terminal direction method documented by Natherson et al. \cite{natherson2024} will be employed. 
+The terminal direction method involves defining a directionally constrained terminal state norm maximization problem, and then solving it while sweeping over a set of directions to compute the boundary of the set. 
+Letting $\mathbf{e}$ denote a unit vector determining a target terminal direction, $\alpha > 0$ denote a scalar, and $\mathbf{I}_{3\times 3}$ denote the $3$ by $3$ identity matrix, the terminal state maximization problem is given by 
+\begin{align}
+\label{eq:optimization-constraints-thrust}
+\underset{\{\Delta\mathbf{v}_i,t_i\}}{\text{maximize}}
+\quad
+& \alpha\mathbf{e}^T\mathbf{r}_f
+\\
+\text{subject to}\quad
+& \mathbf{z}(t_0)=
+  \begin{bmatrix}
+    \mathbf{0}_3^T &
+    \mathbf{0}_3^T &
+    J_0
+  \end{bmatrix}^T,
+  \nonumber\\
+& \sum_{i=1}^{N}
+  \left\lVert\Delta\mathbf{v}_i\right\rVert
+  \leq\Delta v_{\max},
+  \nonumber\\
+& \dot{\mathbf{z}}(t)=
+  \begin{bmatrix}
+    \mathbf{f}\bigl(\mathbf{x}(t),\mathbf{u}(t)\bigr)\\
+    0
+  \end{bmatrix},
+  \qquad t\neq t_i,
+  \nonumber\\
+& \mathbf{z}(t_i^+)=\mathbf{z}(t_i^-)
+  +
+  \begin{bmatrix}
+    \mathbf{0}_3\\
+    \Delta\mathbf{v}_i\\
+    -\left\lVert\Delta\mathbf{v}_i\right\rVert
+  \end{bmatrix},
+  \nonumber\\
+& \quad i=1,\ldots,N,
+  \nonumber\\
+& \left(
+    \mathbf{I}_{3\times3}
+    -
+    \mathbf{e}\mathbf{e}^T
+  \right)
+  \mathbf{r}_f
+  =\mathbf{0}_3.
+  \nonumber
+\end{align}
+If the globally optimal solution to Eq.~\eqref{eq:optimization-constraints-thrust} for each sampled direction is found, then the sampled solution family will correspond to the true boundary of the position reachable set. In the remainder of this work, Eq.~\eqref{eq:optimization-constraints-thrust} is solved via the PMP.
+The first step towards solving Eq.~\eqref{eq:optimization-constraints-thrust} via the PMP is to define the costate corresponding to $\mathbf{x}(t)$ as $\boldsymbol{\lambda}_x(t)^T=\left[\begin{smallmatrix}\boldsymbol{\lambda}_r(t)^T & \boldsymbol{\lambda}_v(t)^T\end{smallmatrix}\right]$ and $\mathbf{z}(t)$ as $\boldsymbol{\lambda}_z(t)^T=\left[\begin{smallmatrix}\boldsymbol{\lambda}_x(t)^T & \lambda_J(t)\end{smallmatrix}\right]$. For Equation~\eqref{eq:optimization-constraints-thrust}, the full augmented Hamiltonian is
+\begin{equation*}
+\begin{aligned}
+H\bigl(\mathbf{z}(t),\boldsymbol{\lambda}_z(t),\mathbf{u}(t)\bigr)
+&=
+\boldsymbol{\lambda}_z(t)^T
+\begin{bmatrix}
+f\bigl(\mathbf{x}(t),\mathbf{u}(t)\bigr)\\
+0
+\end{bmatrix}\\
+&=
+\boldsymbol{\lambda}_x(t)^T
+f\bigl(\mathbf{x}(t),\mathbf{u}(t)\bigr).
+\end{aligned}
+\end{equation*}
+The costates evolve according to the following dynamics:
+\begin{equation}
+   \begin{bmatrix}
+      \dot{\boldsymbol{\lambda}}_r(t)\\
+      \dot{\boldsymbol{\lambda}}_v(t)
+   \end{bmatrix}
+   = -\left[
+      \frac{\partial f}{\partial \mathbf{x}}
+      \bigl(\mathbf{x}(t),\mathbf{u}(t)\bigr)
+   \right]^T
+   \begin{bmatrix}
+      \boldsymbol{\lambda}_r(t)\\
+      \boldsymbol{\lambda}_v(t)
+   \end{bmatrix}.
+\label{eq:costate-dyn}
+\end{equation} 
+For linear dynamics in particular, the initial and terminal costates are related by
+\begin{equation}
+\begin{bmatrix}
+\boldsymbol{\lambda}_r(t_f)\\
+\boldsymbol{\lambda}_v(t_f)
+\end{bmatrix}
+=
+\mathbf{\Phi}(t_f,t_0)^{-T}
+\begin{bmatrix}
+\boldsymbol{\lambda}_r(t_0)\\
+\boldsymbol{\lambda}_v(t_0)
+\end{bmatrix}
+\label{eq:linear-costate}
+\end{equation}
+\section{GLOBAL OPTIMALITY}
+Having posed the reachability problem and the associated optimization problem and costate system, next we give sufficiency results that demonstrate that the globally optimal solution to Eq.~\eqref{eq:optimization-constraints-thrust} is found.
+Before proving the general result, first we adapt the mechanics of Prussing's proof to the problem of maximizing terminal position norm subject to the state lying in a given direction. This case is specific to the reachability problem. Then, we generalize the result. All the theorems presented are for the linear case of Eq.~\eqref{eq:multi-impulse-dyn}. \newline
+\textbf{Theorem 3: Sufficiency I} \newline
+\textit{
+Consider the optimal impulsive control problem in Eq.~\eqref{eq:optimization-constraints-thrust} and assume that the plant $\mathbf{F}$ is linear so that the state evolves according to Eq.~\eqref{eq:linear-impulsive}.
+\label{sec:sufficiency-a}
+Applying the impulses according to Eq.~\eqref{eq:pmp-transversality} and Conditions~\ref{cond:primer-continuity}-\ref{cond:primer-stationarity} is sufficient for global optimality.
+}
+\begin{proof}
+ Assume there exists a costate trajectory \(\boldsymbol{\lambda}(t)\) satisfying the PMP and the Primer Vector Theory. Applying Eq.~\eqref{eq:pmp-transversality} gives the two terminal transversality conditions
+\begin{equation}
+\boldsymbol{\lambda}_r^\top(t_f)
+=
+\alpha \mathbf{e}^\top
++
+\boldsymbol{\nu}^\top
+\left(\mathbf{I}_{3\times 3}-\mathbf{e}\mathbf{e}^\top\right),
+\qquad
+\boldsymbol{\lambda}_v^\top(t_f)=\mathbf{0}_3^\top
+\label{eq:NC-transversality}
+\end{equation}
+Here, $\boldsymbol{\nu}^T\left(\mathbf{I}_{3\times 3}-\mathbf{e}\mathbf{e}^T\right)$ denotes the transpose of a vector orthogonal to the tangent space of the directional constraint at the terminal position.
+Conditions~\ref{cond:primer-continuity}--\ref{cond:primer-stationarity} from Primer Vector Theory are restated as
+\begin{equation}
+\begin{gathered}
+\left\|\boldsymbol{\lambda}_v(t_k)\right\|=\lambda_J,
+\qquad
+\Delta\mathbf{v}_k || \boldsymbol{\lambda}_v(t_k),
+\qquad
+\left\|\boldsymbol{\lambda}_v(t)\right\|\leq\lambda_J.
+\end{gathered}
+\label{eq:NC-primer}
+\end{equation}
+where $\lambda_J$ denotes a positive scalar upper bound on the velocity costate magnitude.
+The proof will proceed by providing a global upper-bound on the objective function $L(\mathbf{z}(t_f)) = \alpha \mathbf{e}^T\mathbf{r}_f$ for any admissible delta-v sequence, and then showing that this upper-bound is attained when the impulses are applied according to Eq.~\eqref{eq:NC-primer}. An impulsive policy is feasible if the sum of the magnitudes of the impulses is less than or equal to the delta-v budget and the terminal direction constraint is satisfied. In terms of the terminal free-response position $\mathbf{r}_0^f = \left[\begin{smallmatrix}\mathbf{I}_{3\times3} & \mathbf{0}_{3\times3}\end{smallmatrix}\right]\mathbf{\Phi}(t_f,t_0)\mathbf{x}_0$, the objective may be written as \[
+L(\mathbf{z}(t_f)) = \alpha \mathbf{e}^T\mathbf{r}_0^f + \alpha \mathbf{e}^T\sum_{i=1}^N \Phi_{\mathbf{v}}^{\mathbf{r}}(t_f, t_i) \Delta \mathbf{v}_i
+\] which follows from substituting the terminal-state expression in Eq.~\eqref{eq:linear-impulsive} into the objective.
+From Eq.~\eqref{eq:linear-costate}, we can define the relation \[\boldsymbol{\lambda}_v^T(t_i) = \boldsymbol{\lambda}_r^T(t_f) \mathbf{\Phi_v^r}(t_f, t_i)\] Then from Eq.~\eqref{eq:NC-transversality}, \begin{align}L(\mathbf{z}(t_f)) &=  \alpha \mathbf{e}^T\mathbf{r}_0^f + \sum_{i = 1}^N \boldsymbol{\lambda}_v^T(t_i) \Delta \mathbf{v}_i \nonumber \\ &\quad - \sum_{i=1}^N \boldsymbol{\nu}^T(\mathbf{I}_{3\times 3} - \mathbf{e}\mathbf{e}^T)\mathbf{\Phi_v^r}(t_f, t_i) \Delta \mathbf{v}_i \label{eq:intermediate} \end{align} 
+Since $\{\Delta \mathbf{v}_i, t_i \}$ is admissible, \[ \boldsymbol{\nu}^T(\mathbf{I}_{3\times 3} - \mathbf{e}\mathbf{e}^T)(\mathbf{r}_0^f +\sum_{i=1}^N \Phi_{\mathbf{v}}^{\mathbf{r}}(t_f, t_i) \Delta \mathbf{v}_i )= 0    \] it follows that
+\begin{equation} -\sum_{i=1}^N \boldsymbol{\nu}^T(\mathbf{I}_{3\times 3} - \mathbf{e}\mathbf{e}^T) \Phi_{\mathbf{v}}^{\mathbf{r}}(t_f, t_i) \Delta \mathbf{v}_i ) = \boldsymbol{\nu}^T(\mathbf{I}_{3\times 3} - \mathbf{e}\mathbf{e}^T)\mathbf{r}_0^f \label{eq:int}\end{equation}
+As a result, by substituting Eq.~\eqref{eq:int} and factoring out the terminal free-response position, Eq.~\eqref{eq:intermediate} may be rewritten as
+\begin{align}
+    L(\mathbf{z}(t_f)) &= (\alpha \mathbf{e}^T + \boldsymbol{\nu}^T(\mathbf{I}_{3\times 3} - \mathbf{e}\mathbf{e}^T))\mathbf{r}_0^f \nonumber \\ &\quad + \sum_{i=1}^N\boldsymbol{\lambda}_v^T(t_i) \Delta\mathbf{v}_i \nonumber \\ 
+    \quad &\leq (\alpha \mathbf{e}^T + \boldsymbol{\nu}^T(\mathbf{I}_{3\times 3} - \mathbf{e}\mathbf{e}^T))\mathbf{r}_0^f + \lambda_J \Delta v_{\max} \label{eq:upper-bound}
+\end{align}  
+Applying Conditions~\ref{cond:primer-continuity}--\ref{cond:primer-stationarity} as stated in Eq.~\eqref{eq:NC-primer} provides an upper bound on the objective function value for any impulsive trajectory that satisfies the constraints. Since equality in this upper bound is attained when the impulses are applied according to the conditions in Eq.~\eqref{eq:NC-primer} and their magnitudes sum to the delta-v limit $\Delta v_{\max}$, this proves that Conditions~\ref{cond:primer-continuity}--\ref{cond:primer-stationarity} provide a sufficient condition for optimality for this problem. Additionally, this statement also justifies that all available delta-v must be used to reach the edge of the reachable set.
+\end{proof}
+This proof provides a scalar condition that should be satisfied along an optimal trajectory: \newline
+\textbf{Lemma 1: Optimality Certificate} \newline
+\textit{
+    Assume that the system starts at the origin and that the impulses are applied according to Eq.~\eqref{eq:pmp-transversality} and Conditions~\ref{cond:primer-continuity}-\ref{cond:primer-stationarity}. Then the relation $\boldsymbol{\lambda}_r^T(t_f)\mathbf{e}\mathbf{e}^T\mathbf{r}_f = \lambda_J \Delta v_{\max}$ holds. }
+    \begin{proof}
+        Saturating the upper bound in Eq.~\eqref{eq:upper-bound} yields the relation \[\alpha \mathbf{e}^T\mathbf{r}_f = \lambda_J \Delta v_{\max}\]
+        Equation~\eqref{eq:NC-transversality} implies that $\boldsymbol{\lambda}_r^T(t_f)\mathbf{e} = \alpha$, and so
+        \begin{equation}
+        \boldsymbol{\lambda}_r^T(t_f)\mathbf{e}\mathbf{e}^T\mathbf{r}_f = \lambda_J \Delta v_{\max}
+        \end{equation} 
+    holds along the optimal trajectory. \end{proof}
+Numerical experiments confirm this relation.
+
+Having proven Prussing's sufficiency result for the problem of maximizing terminal position norm subject to a delta-v constraint, we seek to develop a proof that explains both \cite{Prussing1995} as well as the maximum terminal position norm result.
+\newline
+\textbf{Theorem 4: Generalized Sufficiency} \newline
+\textit{
+Consider the control problem in Eq.~\eqref{eq:bolza-problem} with $\mathcal{L} \equiv 0$ and suppose that \(L\) is convex and differentiable. Assume that $M_1$ is convex and that $M_0$ is a single augmented state. Assume further that the admissible control set consists of impulsive histories.
+Finally, assume that the augmented state evolves according to the linear case of Eq.~\eqref{eq:multi-impulse-dyn}, with the terminal state given by Eq.~\eqref{eq:linear-impulsive}, and that the costates evolve according to Eqs.~\eqref{eq:costate-dyn} and \eqref{eq:linear-costate}. Suppose the terminal augmented state \(\mathbf{z}_f^*\) is obtained by applying impulses according to conditions \ref{cond:primer-continuity}, \ref{cond:primer-norm}, \ref{cond:primer-alignment}, \ref{cond:primer-stationarity} and Eq.~\eqref{eq:pmp-transversality}. 
+Suppose that $\mathbf{z}_f$ is obtained from an arbitrary admissible impulsive policy. 
+Then 
+\[
+L(\mathbf{z}_f) \geq L(\mathbf{z}_f^*)
+\]
+}
+\begin{proof}
+ We seek to show that
+\[
+L(\mathbf{z}) \geq L(\mathbf{z}^*)
+\]
+for terminal augmented states \(\mathbf{z}\) associated with arbitrary admissible impulsive policies. Define
+\[
+\nabla L(\mathbf{z}^*)
+=
+\begin{pmatrix}
+\mathbf{g}_x\\
+g_J
+\end{pmatrix}.
+\]
+Since \(L\) is convex and differentiable, it has the supporting-hyperplane
+property
+\[
+L(\mathbf{z})-L(\mathbf{z}^*)
+\geq
+\nabla L(\mathbf{z}^*)^T(\mathbf{z}-\mathbf{z}^*).
+\]
+which can be written as 
+\begin{equation}
+L(\mathbf{x}_f,J)-L(\mathbf{x}_f^*,J^*)
+\geq
+\mathbf{g}_x^T(\mathbf{x}_f-\mathbf{x}_f^*)+g_J(J-J^*)
+\end{equation}
+Now define the normal cone to $M_1$ at $\mathbf{z}^*$,
+\begin{equation}
+N_{M_1}(\mathbf{z}^*)
+=
+\left\{
+\mathbf{n}:\mathbf{n}^T(\mathbf{z}-\mathbf{z}^*)\leq 0
+\quad
+\forall \mathbf{z}\in M_1
+\right\}
+\end{equation}
+For $\mathbf{n}= \begin{pmatrix} \mathbf{n}_x\\ n_J \end{pmatrix} \in N_{M_1}(\mathbf{z}^*)$,
+
+\begin{equation}
+\begin{aligned}
+L(\mathbf{x}_f,J)-L(\mathbf{x}_f^*,J^*)
+&\geq (\mathbf{g}_x+\mathbf{n}_x)^T(\mathbf{x}_f-\mathbf{x}_f^*)\\
+&\quad +(g_J+n_J)(J-J^*)
+\label{eq:bound}
+\end{aligned}
+\end{equation}
+
+Since $N_{M_1}(\mathbf{z}^*)$ is the space orthogonal to the tangent space of $M_1$ at $\mathbf{z}^*$ \cite{Rockafellar2004},
+applying Eq.~\eqref{eq:pmp-transversality} gives
+\[
+\begin{pmatrix}
+\boldsymbol{\lambda}_r\\
+\boldsymbol{\lambda}_v\\
+\lambda_J
+\end{pmatrix}(t_f)
+=
+-
+\begin{pmatrix}
+\mathbf{g}_x\\
+g_J
+\end{pmatrix}
+-
+\begin{pmatrix}
+\mathbf{n}_x\\
+n_J
+\end{pmatrix}
+\]
+and Eq.~\eqref{eq:bound} may be re-written as
+\begin{equation}
+  L(\mathbf{z}) - L(\mathbf{z}^*) \geq -\boldsymbol{\lambda}_x^T(\mathbf{x}_f-\mathbf{x}_f^*) - \lambda_J(J-J^*)
+\end{equation}
+Let $\mathbf{B}=\left[\begin{smallmatrix}\mathbf{0}_3\\\mathbf{I}_3\end{smallmatrix}\right]$. Using the relation
+\[
+\mathbf{x}_f-\mathbf{x}_f^*
+=
+\sum_{i=1}^{N}
+\Phi(t_f,t_i)\mathbf{B}\Delta\mathbf{v}_i
+-
+\sum_{j=1}^{N^*}
+\Phi(t_f,t_j^*)\mathbf{B}\Delta\mathbf{v}_j^*,
+\] which follows from Eq.~\eqref{eq:linear-impulsive},
+we have
+\[
+\begin{aligned}
+&-\boldsymbol{\lambda}_x^T(\mathbf{x}_f-\mathbf{x}_f^*)\\
+&=
+-\boldsymbol{\lambda}_x^T
+\left[
+\sum_{i=1}^{N}
+\Phi(t_f,t_i)\mathbf{B}\Delta\mathbf{v}_i
+-
+\sum_{j=1}^{N^*}
+\Phi(t_f,t_j^*)\mathbf{B}\Delta\mathbf{v}_j^*
+\right]\\
+&=
+-\left[
+\sum_{i=1}^{N}
+\boldsymbol{\lambda}_v(t_i)^T\Delta\mathbf{v}_i
+-
+\sum_{j=1}^{N^*}
+\boldsymbol{\lambda}_v(t_j^*)^T\Delta\mathbf{v}_j^*
+\right].
+\end{aligned}
+\]
+Thus,
+\begin{equation}
+\begin{gathered}
+L(\mathbf{z})-L(\mathbf{z}^*)+\lambda_J(J-J^*)\\
+\geq-\left[\sum_{i=1}^{N}\boldsymbol{\lambda}_v(t_i)^T\Delta\mathbf{v}_i
+-\sum_{j=1}^{N^*}\boldsymbol{\lambda}_v(t_j^*)^T\Delta\mathbf{v}_j^*\right].
+\end{gathered}
+\end{equation}
+Since the $\Delta\mathbf{v}_j^*$ are applied according to Conditions~\ref{cond:primer-continuity}--\ref{cond:primer-stationarity}, $\boldsymbol{\lambda}_v(t_j^*)^T\Delta\mathbf{v}_j^* = \lambda_J\|\Delta\mathbf{v}_j^*\|$ and since $- \sum_{i=1}^N \boldsymbol{\lambda}_v^T \Delta \mathbf{v}_i \geq - \lambda_J (J_0 - J)$ because those impulses are not necessarily applied according to Conditions~\ref{cond:primer-continuity}--\ref{cond:primer-stationarity}
+\begin{equation}
+\begin{gathered}
+L(\mathbf{z})-L(\mathbf{z}^*)+\lambda_J(J-J^*)\\
+\geq-\lambda_J(J_0 - J)
++\lambda_J(J_0 - J^*)
+\end{gathered}
+\end{equation}
+So finally, 
+\[
+L(\mathbf{z}) - L(\mathbf{z}^*) \geq 0
+\]
+\end{proof}
+This proof has generalized the minimum delta-v rendezvous sufficiency result given in \cite{Prussing1995} and the maximum terminal position norm sufficiency result established in Theorem~3 to arbitrary smooth convex objectives of the terminal state and convex terminal constraint manifolds. 
+
+\section{SAMPLING BASED REACHABLE SET ALGORITHM}
+With sufficiency results for the linear case, we now apply the PMP to solve Eq.~\eqref{eq:optimization-constraints-thrust} for a set of sampled directions. 
+The optimization variables in Eq.~\eqref{eq:optimization-constraints-thrust} consist of an arbitrary number of impulse times, impulse magnitudes, and impulse directions, denoted compactly by $\{t_i,\|\Delta\mathbf{v}_i\|,\widehat{\Delta\mathbf{v}}_i\}_{i=1}^{N}$. Since the impulse times and number of impulses are variable and dynamics may be nonlinear, this is not a convex-optimization as formulated. 
+There exist several well-studied, state-of-the-art multi-impulse trajectory-optimization algorithms that could be adapted to solve Eq.~\eqref{eq:optimization-constraints-thrust}, namely those presented in \cite{Roscoe2015,Gilbert1971,Koenig2021}. However, these algorithms focus on minimum-fuel rendezvous and do not exploit the fact that a family of problems defined by Eq.~\eqref{eq:optimization-constraints-thrust} must be solved to compute a reachable set, motivating a different solution approach.
+
+
+For a single target terminal direction, application of the PMP yields a two-point boundary-value problem (TPBVP) in terms of the adjoint system, with $\mathbf{x}_0$ fixed and the terminal costate conditions given by Eq.~\eqref{eq:NC-transversality}.
+To compute the boundary of the multi-impulse reachable set, the family of TPBVPs given in Eq.~\eqref{eq:tpbvp-family} may be solved, where $\operatorname{TPBVP}\!\left(\hat{\delta\mathbf{r}}\right)$ denotes the TPBVP associated with the optimal control problem in Eq.~\eqref{eq:optimization-constraints-thrust}, defined for terminal direction $\hat{\delta\mathbf{r}}$, and $\mathbb{S}^2$ denotes the set of unit vectors on the sphere in three dimensions.
+\begin{equation}
+\mathcal{T}
+=
+\left\{
+\operatorname{TPBVP}\!\left(\hat{\delta\mathbf{r}}\right)
+\;\middle|\;
+\hat{\delta\mathbf{r}}\in\mathbb{S}^2
+\right\}.
+\label{eq:tpbvp-family}
+\end{equation}
+
+
+ 
+Application of the PMP constrains the search space of candidate trajectories to the edge of the reachable set to a ``small'' enough space that brute force sampling of the NC becomes feasible in the linear and nonlinear cases. 
+Leveraging this observation, a sampling and partial-solve method is used to solve Eq.~\eqref{eq:tpbvp-family} and quickly and robustly compute both the linear and nonlinear reachable sets without explicitly solving Eq.~\eqref{eq:optimization-constraints-thrust} repeatedly.
+In the linear case, the initial and terminal costates are related by the inverse-transpose state-transition matrix as given in Eq.~\eqref{eq:linear-costate}. Solving this relation for $\boldsymbol{\lambda}_v(t_0)$, subject to $\boldsymbol{\lambda}_v(t_f)=\mathbf{0}_3$ and given an initial position costate $\boldsymbol{\lambda}_r(t_0)$, ensures that every resulting costate trajectory satisfies the terminal velocity-costate condition.
+For the nonlinear case, the costate dynamics depend on the state trajectory through the dynamics Jacobian, so the linear relation cannot be used directly. Instead, for a specified impulse history $\mathcal{I}$ and sampled $\boldsymbol{\lambda}_r(t_0)$, the linear solution provides an initial guess for $\boldsymbol{\lambda}_v(t_0)$. A Newton's method is then applied to the shooting residual
+\begin{equation}
+\mathbf{R}\bigl(\boldsymbol{\lambda}_v(t_0);\boldsymbol{\lambda}_r(t_0),\mathcal{I}\bigr)
+=\boldsymbol{\lambda}_v(t_f),
+\label{eq:nonlinear-residual}
+\end{equation}
+and driving $\mathbf{R}$ to $\mathbf{0}_3$ enforces the terminal velocity-costate condition. This partially solves the NC for a given impulse history and position costate. 
+For each partially solved set of necessary conditions, the coupled state and costate dynamics are propagated and the associated impulses are applied along the velocity-costate direction at the selected impulse times. 
+The resulting terminal position is recorded, and repeating this process over many costate samples and impulse histories produces a cloud of reachable points.
+To compute a numerical boundary, the convex hull of the propagated points may be taken. 
+The principal limitation of this procedure is its scalability. Sampling is practical only for relatively low-dimensional systems, such as for the model considered here or for optimal trajectories containing few impulses.
+These limitations do not pose an issue for the use case presented here; for linear fixed-time rendezvous, the number of impulses in an optimal solution is no greater than the number of constrained state variables \cite{Prussing1995}, limiting the number of impulses to three.
+While we have shown sufficiency for the linear case, we cannot guarantee that the shooting residual in Eq.~\eqref{eq:nonlinear-residual} has a unique solution in the nonlinear system.
+Finally, we cannot garuntee the reachable set remains convex. 
+Despite these limitations, we have successfully computed reachable sets in the linear and nonlinear case under parameter values suitable for real-world spacecraft operations. 
+\section{Numerical Example}
+Using the position and velocity vectors $\mathbf{r}=\begin{bmatrix}x & y & z\end{bmatrix}^T$ and $\mathbf{v}=\begin{bmatrix}v_x & v_y & v_z\end{bmatrix}^T$, the full nonlinear two-body relative motion equations for a chief spacecraft on a circular orbit of radius $\alpha$ are
+\begin{equation}
+\begin{aligned}
+\dot{\mathbf{x}}
+&=f(\mathbf{x},\mathbf{u})\\
+&=
+\begin{bmatrix}
+v_x\\
+v_y\\
+v_z\\
+-\dfrac{\mu(\alpha+x)}{R^3}+\dfrac{\mu}{\alpha^2}+2nv_y+n^2x\\
+-2nv_x+n^2y-\dfrac{\mu y}{R^3}\\
+-\dfrac{\mu z}{R^3}
+\end{bmatrix}
++
+\begin{bmatrix}
+\mathbf{0}_3\\
+\mathbf{I}_3
+\end{bmatrix}\mathbf{u}
+\end{aligned}
+\label{eq:nonlinear-relative-motion}
+\end{equation}
+where $x$, $y$, and $z$ are the deputy's radial, along-track, and cross-track coordinates in the chief-centered rotating frame, $R=\sqrt{(\alpha+x)^2+y^2+z^2}$ is the deputy's distance from the central body, $\mu$ is the gravitational parameter, and $n=\sqrt{\mu/\alpha^3}$ is the chief's mean motion. For small deviations relative to the chief, the linearized model is given by the Hill--Clohessy--Wiltshire (HCW) equations:
+\begin{equation}
+\begin{aligned}
+\dot{\mathbf{x}}
+&=f(\mathbf{x},\mathbf{u})\\
+&=
+\begin{bmatrix}
+v_x\\
+v_y\\
+v_z\\
+2nv_y+3n^2x\\
+-2nv_x\\
+-n^2z
+\end{bmatrix}
++
+\begin{bmatrix}
+\mathbf{0}_3\\
+\mathbf{I}_3
+\end{bmatrix}\mathbf{u}
+\end{aligned}
+\label{eq:hcw-relative-motion}
+\end{equation}
+
+
+For the numerical examples, the parameters are $\alpha = 7\,780\,000$ m and $\mu = 3.986 \times 10^{14}$ m$^3$/s$^2$, yielding a mean-motion parameter of $n = 0.00092003$ s$^{-1}$ and an orbital period of approximately $113$ min. The reachable sets are computed for one and one-quarter orbital periods.
+Finally, the delta-v budget is chosen to be $J_0 - J = 8.54 \frac{m}{s}$, corresponding to a modestly sized maneuver for a rendezvous and proximity operations scenario. 
+Figure~\ref{fig:2pi-linear} displays the reachable set for linear dynamics in the in-plane ($x$--$y$) and $y$--$z$ coordinate projections. Figure~\ref{fig:ratios} overlays the linear and nonlinear in-plane reachable sets (bottom) and displays the directional extent ratio between the nonlinear and linear reachable sets as a function of angular direction from the chief-centered origin. The red dashed line corresponds to the in-plane boundary of the nonlinear reachable set, and the solid blue line corresponds to the boundary of the linear reachable set.
+The blue space-filling points in Figure~\ref{fig:2pi-linear} are terminal states obtained by sampling, and the surrounding line is their convex hull. 
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.65\columnwidth,trim=0 0 365pt 0,clip]{lincase.png}
+    \includegraphics[width=0.65\columnwidth,trim=365pt 0 0 0,clip]{lincase.png}
+    \caption{Multi-Impulse Reachable Set for Linear Dynamics, Projected onto the $x$--$y$ Plane (Top) and the $y$--$z$ Plane (Bottom)}
+    \label{fig:2pi-linear}
+\end{figure}
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.80\columnwidth,trim=0 35pt 552pt 4pt,clip]{25pilinnonlinear.png}
+    \includegraphics[width=0.80\columnwidth,trim=552pt 35pt 0 4pt,clip]{25pilinnonlinear.png}
+    \caption{Angular Comparison of the Nonlinear and Linear Reachable-Set Extents in the $x$--$y$ Projection (Bottom) and Associated Extent Ratios (Top)}
+    \label{fig:ratios}
+\end{figure}
+
+
+\clearpage
+\section{CONCLUSIONS}
+We have designed a novel PMP-based algorithm for computing multi-impulse reachable sets and presented test cases of the algorithm on linear and nonlinear two-body relative-motion problems.
+To facilitate the development of our algorithm, we showed that a well-known PMP sufficiency proof for linear fixed-time impulsive rendezvous generalizes to more cases.
+Our multi-impulse reachable set study provides practical utility to spacecraft operators by characterizing the upper bound on states reachable by a high-thrust propulsion system. 
+Our theoretical results provide utility outside of the reachable-set problem by providing PMP global-optimality guarantees for a large family of impulsive linear-system problems.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\bibliographystyle{AAS_publication}
+\bibliography{citations}
+
+
+\end{document}

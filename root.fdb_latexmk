@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex root"] 1789762748 "root.aux" "root.bbl" "root" 1789762865 0
-  "./citations.bib" 1789572823 8133 0f37f754c9c159ee795113ae711d5c3c ""
+["bibtex root"] 1791087985 "root.aux" "root.bbl" "root" 1791088038 0
+  "./citations.bib" 1791086985 9563 7c390620bc537c16be3acf9d6ab0f970 ""
   "/usr/local/texlive/2023/texmf-dist/bibtex/bst/ieeetran/IEEEtran.bst" 1440712899 57748 7c8250ecf02814ce6ddc0cdbb63df1dd ""
-  "root.aux" 1789762865 3804 306f04320820ae49f8038ccadc451984 "pdflatex"
+  "root.aux" 1791088038 3548 2952332e5816b170c38ac2d3aee9a7ae "pdflatex"
   (generated)
   "root.bbl"
   "root.blg"
   (rewritten before read)
-["pdflatex"] 1789762864 "/Users/maxzweig/multimpulse/root.tex" "root.pdf" "root" 1789762865 0
-  "/Users/maxzweig/multimpulse/root.tex" 1789762864 34948 1ef8a91438bc1ca074e1baaa631bb94b ""
+["pdflatex"] 1791088037 "/Users/maxzweig/multimpulse/root.tex" "root.pdf" "root" 1791088038 0
+  "/Users/maxzweig/multimpulse/root.tex" 1791088037 38214 2e89dd7d26b4159c7ba0e3db4c335249 ""
   "/usr/local/texlive/2023/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/local/texlive/2023/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2023/texmf-dist/fonts/tfm/adobe/times/ptmb7t.tfm" 1136768653 2172 fd0c924230362ff848a33632ed45dc23 ""
@@ -64,6 +64,7 @@
   "/usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb" 1248133631 35469 70d41d2b9ea31d5d813066df7c99281c ""
   "/usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb" 1248133631 36912 b448ef9ad9d7228ec3c6e71005136d55 ""
   "/usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb" 1248133631 35752 024fb6c41858982481f6968b5fc26508 ""
+  "/usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb" 1248133631 31809 8670ca339bf94e56da1fc21c80635e2a ""
   "/usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb" 1248133631 32762 224316ccc9ad3ca0423a14971cfa7fc1 ""
   "/usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb" 1248133631 32726 0a1aea6fcd6468ee2cf64d891f5c43c8 ""
   "/usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb" 1248133631 24420 52dbb8e8aa0069a1b987309557f8d303 ""
@@ -93,6 +94,7 @@
   "/usr/local/texlive/2023/texmf-dist/tex/latex/amsmath/amstext.sty" 1654720880 2444 70065bddd85997dc1fd0bb7ae634e5fa ""
   "/usr/local/texlive/2023/texmf-dist/tex/latex/base/fontenc.sty" 1654720880 5119 4ce42f43368f652f9c9522d943cce8e4 ""
   "/usr/local/texlive/2023/texmf-dist/tex/latex/base/inputenc.sty" 1654720880 5048 84b05796b49b69e2d4257d537721c960 ""
+  "/usr/local/texlive/2023/texmf-dist/tex/latex/cite/cite.sty" 1425427964 26218 19edeff8cdc2bcb704e8051dc55eb5a7 ""
   "/usr/local/texlive/2023/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty" 1579991033 13886 d1306dcf79a944f6988e688c1785f9ce ""
   "/usr/local/texlive/2023/texmf-dist/tex/latex/graphics-cfg/graphics.cfg" 1465944070 1224 978390e9c2234eab29404bc21b268d1e ""
   "/usr/local/texlive/2023/texmf-dist/tex/latex/graphics-def/pdftex.def" 1663965824 19448 1e988b341dda20961a6b931bcde55519 ""
@@ -108,13 +110,12 @@
   "/usr/local/texlive/2023/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1696809537 4623355 b8cad38412faebe1ce5b780a45db67bd ""
   "/usr/local/texlive/2023/texmf-var/web2c/pdftex/pdflatex.fmt" 1696809498 7883455 c4cd42069faa10561f008e34eff0a029 ""
   "/usr/local/texlive/2023/texmf.cnf" 1678822455 577 1b2b1af17af2508fb20dd85783af4050 ""
-  "2pilinear.png" 1788975768 631387 d6af3aa85f391e93aa038d0d8d29e71e ""
-  "2pinonlinear.png" 1788981741 387762 b42a3e733c2601d0980717f7dc5db25f ""
+  "25pilinnonlinear.png" 1790627833 142125 1eaaaff2508c6a689c3d443defdf2be0 ""
   "ieeeconf.cls" 1788972161 197574 c8a8a2004c9762153e255667fc17d954 ""
-  "root.aux" 1789762865 3804 306f04320820ae49f8038ccadc451984 "pdflatex"
-  "root.bbl" 1789762748 4436 f6aed198cc2991ef754b31eb0b92eb6f "bibtex root"
-  "root.tex" 1789762864 34948 1ef8a91438bc1ca074e1baaa631bb94b ""
-  "samplecomparison.png" 1789339699 78553 0a5069a3a7a34b92395f7844184da24c ""
+  "lincase.png" 1790626645 254959 fad1f841403c8aa19e28bb86c2ef4aa5 ""
+  "root.aux" 1791088038 3548 2952332e5816b170c38ac2d3aee9a7ae "pdflatex"
+  "root.bbl" 1791087985 5026 4f621fa86ac18695bdac3ae1330f7655 "bibtex root"
+  "root.tex" 1791088037 38214 2e89dd7d26b4159c7ba0e3db4c335249 ""
   (generated)
   "root.aux"
   "root.log"

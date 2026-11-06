@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2023.10.8)  18 SEP 2026 15:21
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2023.10.8)  3 OCT 2026 23:27
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -188,39 +188,46 @@ File: pdftex.def 2022/09/22 v1.2b Graphics/color driver for pdftex
 ))
 \Gin@req@height=\dimen160
 \Gin@req@width=\dimen161
-) (/usr/local/texlive/2023/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+) (/usr/local/texlive/2023/texmf-dist/tex/latex/cite/cite.sty
+LaTeX Info: Redefining \cite on input line 302.
+LaTeX Info: Redefining \nocite on input line 332.
+Package: cite 2015/02/27  v 5.5
+)
+\c@theorem=\count275
+\c@lemma=\count276
+ (/usr/local/texlive/2023/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2023-01-16 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count275
+\l__color_backend_stack_int=\count277
 \l__pdf_internal_box=\box54
 ) (./root.aux)
 \openout1 = `root.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
  (/usr/local/texlive/2023/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count276
+\scratchcounter=\count278
 \scratchdimen=\dimen162
 \scratchbox=\box55
-\nofMPsegments=\count277
-\nofMParguments=\count278
+\nofMPsegments=\count279
+\nofMParguments=\count280
 \everyMPshowfont=\toks25
-\MPscratchCnt=\count279
+\MPscratchCnt=\count281
 \MPscratchDim=\dimen163
-\MPnumerator=\count280
-\makeMPintoPDFobject=\count281
+\MPnumerator=\count282
+\makeMPintoPDFobject=\count283
 \everyMPtoPDFconversion=\toks26
 ) (/usr/local/texlive/2023/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
@@ -228,73 +235,60 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 48
  (/usr/local/texlive/2023/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
-LaTeX Font Info:    Calculating math sizes for size <11> on input line 32.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 32.
+LaTeX Font Info:    Calculating math sizes for size <11> on input line 35.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 35.
  (/usr/local/texlive/2023/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 32.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 35.
  (/usr/local/texlive/2023/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-Overfull \hbox (15.36707pt too wide) detected at line 85
-[][][]\OT1/cmr/m/n/10 (\OMS/cmsy/m/n/10 X[]\OT1/cmr/m/n/10 ) = []
- []
-
+COLUMN WIDTH: 245.71811pt
+TEXT WIDTH: 505.89pt
 [1{/usr/local/texlive/2023/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2023/texmf-dist/fonts/enc/dvips/base/8r.enc}
 
 
-] [2]
-Underfull \hbox (badness 3088) in paragraph at lines 361--363
-\T1/ptm/m/n/10 Since the $\OT1/cmr/m/n/10 ^^A[][]$ \T1/ptm/m/n/10 are ap-plied ac-cord-ing to the nec-es-
+] [2] [3]
+Underfull \hbox (badness 1867) in paragraph at lines 538--541
+\T1/ptm/m/n/10 ap-ply the PMP to solve Eq. [] for a set of sam-
  []
 
 
-Underfull \hbox (badness 1817) in paragraph at lines 361--363
-\T1/ptm/m/n/10 sary con-di-tions, $[][]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 t[]\OT1/cmr/m/n/10 )[]^^A[][] = \OML/cmm/m/it/10 ^^U[]\OMS/cmsy/m/n/10 k\OT1/cmr/m/n/10 ^^A[][]\OMS/cmsy/m/n/10 k$ \T1/ptm/m/n/10 and since
- []
-
-[3]
-Underfull \hbox (badness 10000) in paragraph at lines 429--430
-[]\T1/ptm/m/n/10 The op-ti-miza-tion vari-ables con-sist of an
+Underfull \hbox (badness 1708) in paragraph at lines 538--541
+\T1/ptm/m/n/10 pled di-rec-tions. The op-ti-miza-tion vari-ables in Eq. []
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 429--430
-\T1/ptm/m/n/10 ar-bi-trary num-ber of im-pulse times, im-pulse
- []
-
-
-Underfull \hbox (badness 7379) in paragraph at lines 429--430
-\T1/ptm/m/n/10 mag-ni-tudes at those times, and im-pulse di-rec-tions:
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 429--430
-\OMS/cmsy/m/n/10 f\OML/cmm/m/it/10 t[]; t[]; [] ; \OMS/cmsy/m/n/10 k\OT1/cmr/m/n/10 ^^A[][]\OMS/cmsy/m/n/10 k\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 k\OT1/cmr/m/n/10 ^^A[][]\OMS/cmsy/m/n/10 k\OML/cmm/m/it/10 ; [] ; []; []; [] \OMS/cmsy/m/n/10 g$\T1/ptm/m/n/10 . This is
+Underfull \hbox (badness 1430) in paragraph at lines 538--541
+\T1/ptm/m/n/10 con-sist of an ar-bi-trary num-ber of im-pulse times, im-
  []
 
 [4]
-<2pilinear.png, id=35, 1003.75pt x 496.85625pt>
-File: 2pilinear.png Graphic file (type png)
-<use 2pilinear.png>
-Package pdftex.def Info: 2pilinear.png  used on input line 550.
-(pdftex.def)             Requested size: 245.71811pt x 121.6285pt.
-<2pinonlinear.png, id=36, 1003.75pt x 485.815pt>
-File: 2pinonlinear.png Graphic file (type png)
-<use 2pinonlinear.png>
-Package pdftex.def Info: 2pinonlinear.png  used on input line 559.
-(pdftex.def)             Requested size: 245.71811pt x 118.92563pt.
-<samplecomparison.png, id=37, 891.83188pt x 291.58937pt>
-File: samplecomparison.png Graphic file (type png)
-<use samplecomparison.png>
-Package pdftex.def Info: samplecomparison.png  used on input line 568.
-(pdftex.def)             Requested size: 245.71811pt x 160.41023pt.
-File: samplecomparison.png Graphic file (type png)
-<use samplecomparison.png>
-Package pdftex.def Info: samplecomparison.png  used on input line 569.
-(pdftex.def)             Requested size: 245.71811pt x 154.00327pt.
- [5 <./2pilinear.png (PNG copy)>] (./root.bbl
+<lincase.png, id=36, 733.23938pt x 358.84062pt>
+File: lincase.png Graphic file (type png)
+<use lincase.png>
+Package pdftex.def Info: lincase.png  used on input line 630.
+(pdftex.def)             Requested size: 159.71527pt x 155.63994pt.
+File: lincase.png Graphic file (type png)
+<use lincase.png>
+Package pdftex.def Info: lincase.png  used on input line 631.
+(pdftex.def)             Requested size: 159.71527pt x 155.63994pt.
+<25pilinnonlinear.png, id=39, 1104.125pt x 460.72125pt>
+File: 25pilinnonlinear.png Graphic file (type png)
+<use 25pilinnonlinear.png>
+Package pdftex.def Info: 25pilinnonlinear.png  used on input line 639.
+(pdftex.def)             Requested size: 196.57523pt x 150.14645pt.
+File: 25pilinnonlinear.png Graphic file (type png)
+<use 25pilinnonlinear.png>
+Package pdftex.def Info: 25pilinnonlinear.png  used on input line 640.
+(pdftex.def)             Requested size: 196.57523pt x 150.14645pt.
+ [5] (./root.bbl
+Underfull \hbox (badness 1755) in paragraph at lines 25--27
+\T1/ptm/m/n/8 no. 4, pp. 369--395, 2021. [On-line]. Avail-able:
+ []
+
+
 Underfull \hbox (badness 10000) in paragraph at lines 25--27
 \T1/ptm/m/n/8 https://www.annualreviews.org/content/journals/10.1146/annurev-
  []
@@ -302,11 +296,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 25--27
 
 Overfull \hbox (2.28737pt too wide) in paragraph at lines 30--32
 \T1/ptm/m/n/8 https://www.sciencedirect.com/science/article/pii/S1751570X09000387 
- []
-
-
-Underfull \hbox (badness 1694) in paragraph at lines 56--58
-\T1/ptm/m/n/8 A ge-o-met-ric ap-proach,'' 2007. [On-line]. Avail-able:
  []
 
 )
@@ -321,20 +310,20 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the US letter (8.5in X 11in) paper size.
 
-[6 <./2pinonlinear.png (PNG copy)> <./samplecomparison.png (PNG copy)>] (./root.aux) ) 
+[6 <./lincase.png (PNG copy)> <./25pilinnonlinear.png (PNG copy)>] (./root.aux) ) 
 Here is how much of TeX's memory you used:
- 3567 strings out of 476025
- 53922 string characters out of 5790017
+ 3690 strings out of 476025
+ 55735 string characters out of 5790017
  1881388 words of memory out of 5000000
- 23977 multiletter control sequences out of 15000+600000
- 627175 words of font info for 170 fonts, out of 8000000 for 9000
+ 24097 multiletter control sequences out of 15000+600000
+ 628253 words of font info for 171 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 57i,18n,62p,1005b,329s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib7.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on root.pdf (6 pages, 1353451 bytes).
+ 57i,18n,62p,776b,329s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib7.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on root.pdf (6 pages, 667625 bytes).
 PDF statistics:
- 136 PDF objects out of 1000 (max. 8388607)
- 80 compressed objects within 1 object stream
+ 144 PDF objects out of 1000 (max. 8388607)
+ 85 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
- 28 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 35 words of extra memory for PDF output out of 10000 (max. 10000000)
 

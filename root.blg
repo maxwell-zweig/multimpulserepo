@@ -11,49 +11,46 @@ Database file #1: citations.bib
 -- IEEEtran.bst version 1.14 (2015/08/26) by Michael Shell.
 -- http://www.michaelshell.org/tex/ieeetran/bibtex/
 -- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
-Warning--empty booktitle in Medina2007
-Warning--missing publisher in Rockafellar2004
 
 Done.
-You've used 16 entries,
+You've used 18 entries,
             4087 wiz_defined-function locations,
-            938 strings with 10061 characters,
-and the built_in function-call counts, 12086 in all, are:
-= -- 1033
-> -- 230
-< -- 111
-+ -- 134
-- -- 35
-* -- 589
-:= -- 1872
-add.period$ -- 31
-call.type$ -- 16
-change.case$ -- 15
-chr.to.int$ -- 234
+            951 strings with 10575 characters,
+and the built_in function-call counts, 14218 in all, are:
+= -- 1240
+> -- 283
+< -- 139
++ -- 161
+- -- 42
+* -- 696
+:= -- 2196
+add.period$ -- 36
+call.type$ -- 18
+change.case$ -- 17
+chr.to.int$ -- 300
 cite$ -- 18
-duplicate$ -- 867
-empty$ -- 925
-format.name$ -- 47
-if$ -- 2812
+duplicate$ -- 999
+empty$ -- 1043
+format.name$ -- 57
+if$ -- 3297
 int.to.chr$ -- 0
-int.to.str$ -- 16
-missing$ -- 137
-newline$ -- 77
-num.names$ -- 16
-pop$ -- 275
+int.to.str$ -- 18
+missing$ -- 158
+newline$ -- 81
+num.names$ -- 18
+pop$ -- 302
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 2
-skip$ -- 964
+skip$ -- 1125
 stack$ -- 0
-substring$ -- 578
-swap$ -- 735
-text.length$ -- 33
+substring$ -- 733
+swap$ -- 876
+text.length$ -- 39
 text.prefix$ -- 0
 top$ -- 5
-type$ -- 16
-warning$ -- 2
-while$ -- 52
-width$ -- 18
-write$ -- 190
-(There were 2 warnings)
+type$ -- 18
+warning$ -- 0
+while$ -- 67
+width$ -- 20
+write$ -- 213

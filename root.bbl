@@ -22,7 +22,7 @@
 
 \bibitem{althoff2021}
 \BIBentryALTinterwordspacing
-M.~Althoff, G.~Frehse, and A.~Girard, ``Set propagation techniques for reachability analysis,'' \emph{Annual Review of Control, Robotics, and Autonomous Systems}, vol.~4, no. Volume 4, 2021, pp. 369--395, 2021. [Online]. Available: \url{https://www.annualreviews.org/content/journals/10.1146/annurev-control-071420-081941}
+M.~Althoff, G.~Frehse, and A.~Girard, ``Set propagation techniques for reachability analysis,'' \emph{Annual Review of Control, Robotics, and Autonomous Systems}, vol.~4, no.~4, pp. 369--395, 2021. [Online]. Available: \url{https://www.annualreviews.org/content/journals/10.1146/annurev-control-071420-081941}
 \BIBentrySTDinterwordspacing
 
 \bibitem{leguernic2010}
@@ -52,12 +52,10 @@ R.~A. Natherson and D.~Scheeres, ``Relative controllable and reachable set compu
 S.~ZHANG, Z.~YANG, and Y.~LUO, ``Spacecraft multi-impulse reachable domain,'' \emph{Chinese Journal of Aeronautics}, vol.~38, no.~9, p. 103325, 2025.
 
 \bibitem{Medina2007}
-\BIBentryALTinterwordspacing
-E.~A. Medina, ``Linear impulsive control systems: A geometric approach,'' 2007. [Online]. Available: \url{https://api.semanticscholar.org/CorpusID:125390206}
-\BIBentrySTDinterwordspacing
+E.~A. Medina, ``Linear impulsive control systems: A geometric approach,'' Ph.D. dissertation, Ohio University, Athens, Ohio, 2007.
 
 \bibitem{Prussing1995}
-J.~Prussing, ``Optimal impulsive linear systems: Sufficient conditions and maximum number of impulses,'' \emph{Journal of the Astronautical Sciences}, vol.~43, pp. 195--206, 04 1995.
+J.~Prussing, ``Optimal impulsive linear systems: Sufficient conditions and maximum number of impulses,'' \emph{Journal of the Astronautical Sciences}, vol.~43, pp. 195--206, Apr. 1995.
 
 \bibitem{BrysonHo69}
 A.~E. Bryson and Y.~C. Ho, \emph{Applied Optimal Control}.\hskip 1em plus 0.5em minus 0.4em\relax New York: Blaisdell, 1969.
@@ -66,12 +64,18 @@ A.~E. Bryson and Y.~C. Ho, \emph{Applied Optimal Control}.\hskip 1em plus 0.5em 
 F.~Bonnans, P.~Martinon, and E.~Tr{\'e}lat, ``Singular arcs in the generalized goddard's problem,'' \emph{Journal of Optimization Theory and Applications}, vol. 139, no.~2, pp. 439--461, 2008.
 
 \bibitem{Prussing2010}
-J.~Prussing, ``Primer vector theory and applications,'' \emph{Spacecraft Trajectory Optimization}, pp. 16--36, 08 2010.
-
-\bibitem{Russell2007}
-R.~P. Russell, ``Primer vector theory applied to global low-thrust trade studies,'' \emph{Journal of Guidance, Control, and Dynamics}, vol.~30, no.~2, pp. 460--472, 2007.
+J.~Prussing, ``Primer vector theory and applications,'' \emph{Spacecraft Trajectory Optimization}, pp. 16--36, Aug. 2010.
 
 \bibitem{Rockafellar2004}
-R.~Rockafellar and R.~Wets, \emph{Variational Analysis}, 01 2004, vol. 317.
+R.~T. Rockafellar and R.~J.-B. Wets, \emph{Variational Analysis}, ser. Grundlehren der mathematischen Wissenschaften.\hskip 1em plus 0.5em minus 0.4em\relax Berlin, Heidelberg: Springer, 1998, vol. 317.
+
+\bibitem{Roscoe2015}
+C.~W.~T. Roscoe, J.~J. Westphal, J.~D. Griesbach, and H.~Schaub, ``Formation establishment and reconfiguration using differential elements in j2-perturbed orbits,'' \emph{Journal of Guidance, Control, and Dynamics}, vol.~38, no.~9, pp. 1725--1740, 2015.
+
+\bibitem{Gilbert1971}
+E.~Gilbert and G.~Harasty, ``A class of fixed-time fuel-optimal impulsive control problems and an efficient algorithm for their solution,'' \emph{IEEE Transactions on Automatic Control}, vol.~16, no.~1, pp. 1--11, 1971.
+
+\bibitem{Koenig2021}
+A.~W. Koenig and S.~D'Amico, ``Fast algorithm for fuel-optimal impulsive control of linear systems with time-varying cost,'' \emph{IEEE Transactions on Automatic Control}, vol.~66, no.~9, pp. 4029--4042, 2021.
 
 \end{thebibliography}

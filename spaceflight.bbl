@@ -1,0 +1,95 @@
+\begin{thebibliography}{10}
+
+\bibitem{althoff2021}
+M.~Althoff, G.~Frehse, and A.~Girard, ``Set Propagation Techniques for
+  Reachability Analysis,''  {\em Annual Review of Control, Robotics, and
+  Autonomous Systems}, Vol.~4, No.~4, 2021, pp.~369--395,
+  10.1146/annurev-control-071420-081941.
+
+\bibitem{leguernic2010}
+C.~{Le Guernic} and A.~Girard, ``Reachability analysis of linear systems using
+  support functions,''  {\em Nonlinear Analysis: Hybrid Systems}, Vol.~4,
+  No.~2, 2010, pp.~250--262.
+\newblock IFAC World Congress 2008, 10.1016/j.nahs.2009.03.002.
+
+\bibitem{foss2026reachability}
+E.~Foss, A.~J. Rosengren, and A.~D. Biria, ``Reachability Analysis of
+  Low-Thrust, Cislunar Spacecraft Using Set-Based Computing,''  {\em The
+  Journal of the Astronautical Sciences}, Vol.~73, No.~2, 2026, p.~17.
+
+\bibitem{zhou2025single}
+X.~Zhou, R.~Armellin, D.~Qiao, and X.~Li, ``Single-Impulse Reachable Set in
+  Arbitrary Dynamics Using Polynomials,''  {\em Journal of Guidance, Control,
+  and Dynamics}, Vol.~48, No.~12, 2025, pp.~2784--2800.
+
+\bibitem{lee2018reachable}
+S.~Lee and I.~Hwang, ``Reachable set computation for spacecraft relative motion
+  with energy-limited low-thrust,''  {\em Aerospace Science and Technology},
+  Vol.~77, 2018, pp.~180--188.
+
+\bibitem{gong2020pursuit}
+H.~Gong, S.~Gong, and J.~Li, ``Pursuit--evasion game for satellites based on
+  continuous thrust reachable domain,''  {\em IEEE Transactions on Aerospace
+  and Electronic Systems}, Vol.~56, No.~6, 2020, pp.~4626--4637.
+
+\bibitem{natherson-2-2024}
+R.~A. Natherson and D.~J. Scheeres, ``Reachable Set Computation with Terminal
+  Velocity Constraints,''  {\em Journal of Guidance, Control, and Dynamics},
+  Vol.~47, No.~12, 2024, pp.~2560--2572.
+
+\bibitem{natherson2024}
+R.~A. Natherson and D.~Scheeres, ``Relative Controllable and Reachable Set
+  Computation for Low-Thrust Trajectories,''  {\em AAS/AIAA Astrodynamics
+  Specialist Conference}, 2024.
+
+\bibitem{Zhang2025}
+S.~ZHANG, Z.~YANG, and Y.~LUO, ``Spacecraft multi-impulse reachable domain,''
+  {\em Chinese Journal of Aeronautics}, Vol.~38, No.~9, 2025, p.~103325.
+
+\bibitem{Medina2007}
+E.~A. Medina, {\em Linear Impulsive Control Systems: A Geometric Approach}.
+\newblock PhD thesis, Ohio University, Athens, Ohio, 2007.
+
+\bibitem{Prussing1995}
+J.~Prussing, ``Optimal impulsive linear systems: Sufficient conditions and
+  maximum number of impulses,''  {\em Journal of the Astronautical Sciences},
+  Vol.~43, Apr. 1995, pp.~195--206.
+
+\bibitem{BrysonHo69}
+A.~E. Bryson and Y.~C. Ho, {\em Applied Optimal Control}.
+\newblock New York: Blaisdell, 1969.
+
+\bibitem{Bonnans2008}
+F.~Bonnans, P.~Martinon, and E.~Tr{\'e}lat, ``Singular Arcs in the Generalized
+  Goddard's Problem,''  {\em Journal of Optimization Theory and Applications},
+  Vol.~139, No.~2, 2008, pp.~439--461.
+
+\bibitem{Prussing2010}
+J.~Prussing, ``Primer Vector Theory and Applications,''  {\em Spacecraft
+  Trajectory Optimization}, Aug. 2010, pp.~16--36,
+  10.1017/CBO9780511778025.003.
+
+\bibitem{Rockafellar2004}
+R.~T. Rockafellar and R.~J.-B. Wets, {\em Variational Analysis}, Vol.~317 of
+  {\em Grundlehren der mathematischen Wissenschaften}.
+\newblock Berlin, Heidelberg: Springer, 1998, 10.1007/978-3-642-02431-3.
+
+\bibitem{Roscoe2015}
+C.~W.~T. Roscoe, J.~J. Westphal, J.~D. Griesbach, and H.~Schaub, ``Formation
+  Establishment and Reconfiguration Using Differential Elements in J2-Perturbed
+  Orbits,''  {\em Journal of Guidance, Control, and Dynamics}, Vol.~38, No.~9,
+  2015, pp.~1725--1740.
+
+\bibitem{Gilbert1971}
+E.~Gilbert and G.~Harasty, ``A class of fixed-time fuel-optimal impulsive
+  control problems and an efficient algorithm for their solution,''  {\em IEEE
+  Transactions on Automatic Control}, Vol.~16, No.~1, 1971, pp.~1--11,
+  10.1109/TAC.1971.1099656.
+
+\bibitem{Koenig2021}
+A.~W. Koenig and S.~D'Amico, ``Fast Algorithm for Fuel-Optimal Impulsive
+  Control of Linear Systems With Time-Varying Cost,''  {\em IEEE Transactions
+  on Automatic Control}, Vol.~66, No.~9, 2021, pp.~4029--4042,
+  10.1109/TAC.2020.3027804.
+
+\end{thebibliography}
